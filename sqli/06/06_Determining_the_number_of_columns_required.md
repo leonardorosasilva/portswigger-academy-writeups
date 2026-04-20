@@ -1,6 +1,6 @@
 ## Method 1: ORDER BY
 
-Using `ORDER BY` (e.g., `' ORDER BY 1--`, `' ORDER BY 2--`, `' ORDER BY 3--`), we can determine the number of columns without knowing their names. This is an effective method: when the number of columns exceeds the expected value, the system returns an error.
+Using `ORDER BY` (e.g., `' ORDER BY 1--`, `' ORDER BY 2--`, `' ORDER BY 3--`), we can determine the number of columns without knowing their names. This is an effective method: when the column number exceeds the actual number of columns, the system returns an error.
 
 ## Method 2: UNION SELECT
 
@@ -30,9 +30,9 @@ All queries combined using a UNION, INTERSECT or EXCEPT operator must have an eq
 5. Test the payload
 
 **Tested Payloads:**
-- `'+UNION+SELECT+NULL--` → Error 500 (continued)
-- `'+UNION+SELECT+NULL,NULL--` → Error 500 (continued)
-- `'+UNION+SELECT+NULL,NULL,NULL--` → Status 200 (success)
+- `'+UNION+SELECT+NULL--` → Error 500 (too few columns)
+- `'+UNION+SELECT+NULL,NULL--` → Error 500 (still too few columns)
+- `'+UNION+SELECT+NULL,NULL,NULL--` → Status 200 (correct number of columns)
 
 ## Important Notes
 

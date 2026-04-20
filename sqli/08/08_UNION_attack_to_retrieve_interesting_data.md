@@ -1,7 +1,7 @@
 
 ## Retrieving Data with UNION SELECT
 
-Once we identify the number of columns and their data types, we can execute a UNION SELECT attack to retrieve sensitive data from the database.
+Once we have identified the number of columns and their data types, we can execute a UNION SELECT attack to retrieve sensitive data from the database.
 
 ### Laboratory Context
 

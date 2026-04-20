@@ -1,6 +1,6 @@
 ## Concatenating Values in a Single Column
 
-In some cases, when only one column with string type is available, we can concatenate multiple values using the appropriate database operator.
+In some cases, when only one column with a string data type is available, we can concatenate multiple values using the appropriate database operator.
 
 ### Example (Oracle)
 
@@ -21,7 +21,7 @@ carlos~montoya
 
 **Description:** This laboratory contains a SQL injection vulnerability in the product category filter. The results are returned in the application's response, allowing a UNION attack to retrieve data from other tables.
 
-**Objective:** Retrieve all usernames and passwords from the `users` table and use them to log in as administrator.
+**Objective:** Retrieve all usernames and passwords from the `users` table and use them to log in as administrator
 
 **Procedure:**
 
@@ -31,9 +31,9 @@ carlos~montoya
    ```
    We confirm that there are 2 columns.
 
-2. **Identify the data type:**
+2. **Identify the data types:**
    ```sql
-   ' UNION SELECT 'a',NULL--   → Status 500 (1st column isn't string)
+   ' UNION SELECT 'a',NULL--   → Status 500 (1st column is not string)
    ```
 
 3. **Check the second column:**

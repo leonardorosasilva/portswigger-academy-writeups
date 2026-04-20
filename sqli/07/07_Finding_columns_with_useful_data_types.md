@@ -30,9 +30,9 @@ Conversion failed when converting the varchar value 'a' to data type int.
 
 2. Test the data type of each column:
    ```sql
-   ' UNION SELECT 'a',NULL,NULL--      → Database error
-   ' UNION SELECT NULL,'a',NULL--      → Status 200 (success)
-   ' UNION SELECT NULL,'a','a'--       → Database error
+   ' UNION SELECT 'a',NULL,NULL--      → Database error (1st column is not string)
+   ' UNION SELECT NULL,'a',NULL--      → Status 200 (success - 2nd column is string)
+   ' UNION SELECT NULL,'a','a'--       → Database error (3rd column is not string)
    ```
 
 **Conclusion:** The second column accepts strings; the others do not.
